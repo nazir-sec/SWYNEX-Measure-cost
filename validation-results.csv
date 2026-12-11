@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 synthetic records estimated and evaluated within budget limits,"Processed 24 rows; total_cost=7424.56 (local=2760.22, preview=4664.34) within cap 8000.00",PASS,cost_worksheet.csv; test_artifacts/task3_run.log
+T02,Missing or empty input,Reject empty dataset cleanly without writing invalid output,Rejected cleanly: empty_input.csv: input file contains no data rows,PASS,test_artifacts/empty_input.csv; test_artifacts/task3_run.log
+T03,Constraint violation,Reject negative requests value cleanly,"Rejected cleanly: bad_constraint_input.csv: row 1 violates non-negative/positive constraint (requests=-25.0, storage_gb=4.0, unit_cost=25.0)",PASS,test_artifacts/bad_constraint_input.csv; test_artifacts/task3_run.log
